@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Parisienne";
+  src: url("/assets/fonts/Parisienne.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Warm cream background */
+    --background: 0.98 0.01 78;
+    /* Dark brown foreground */
+    --foreground: 0.3 0.07 50;
+    /* Card slightly warm white */
+    --card: 1 0.005 75;
+    --card-foreground: 0.3 0.07 50;
+    --popover: 1 0.005 75;
+    --popover-foreground: 0.3 0.07 50;
+    /* Primary = deeper warm brown */
+    --primary: 0.46 0.095 52;
+    --primary-foreground: 0.98 0.01 78;
+    /* Secondary = softer pink */
+    --secondary: 0.93 0.045 12;
+    --secondary-foreground: 0.3 0.07 50;
+    /* Muted warm gray */
+    --muted: 0.95 0.01 75;
+    --muted-foreground: 0.55 0.035 55;
+    /* Accent = soft pink */
+    --accent: 0.94 0.038 12;
+    --accent-foreground: 0.3 0.07 50;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.018 55;
+    --input: 0.92 0.012 55;
+    --ring: 0.46 0.095 52;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.98 0.01 78;
+    --sidebar-foreground: 0.3 0.07 50;
+    --sidebar-primary: 0.46 0.095 52;
+    --sidebar-primary-foreground: 0.98 0.01 78;
+    --sidebar-accent: 0.94 0.038 12;
+    --sidebar-accent-foreground: 0.3 0.07 50;
+    --sidebar-border: 0.88 0.018 55;
+    --sidebar-ring: 0.46 0.095 52;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", "Poppins", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
