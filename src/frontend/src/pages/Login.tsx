@@ -100,7 +100,7 @@ export default function Login() {
       return;
     }
     // Silent admin detection
-    if (loginForm.mobile.trim() === "admin" && loginForm.password) {
+    if (loginForm.mobile.trim() === "9898284698" && loginForm.password) {
       const ok = adminLogin("admin", loginForm.password);
       if (ok) {
         navigate({ to: "/admin" });

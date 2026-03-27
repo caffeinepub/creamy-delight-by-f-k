@@ -956,8 +956,8 @@ function SettingsTab() {
           <Label>Website Description</Label>
           <Textarea
             className="mt-1 rounded-xl"
-            rows={3}
-            placeholder="A short description shown on your homepage (optional)"
+            rows={8}
+            placeholder="Write the full homepage description here. Press Enter for new paragraphs."
             value={settings.websiteDescription ?? ""}
             onChange={(e) =>
               setSettings({ ...settings, websiteDescription: e.target.value })
@@ -965,7 +965,8 @@ function SettingsTab() {
             data-ocid="settings.textarea"
           />
           <p className="text-xs text-muted-foreground mt-1">
-            This text will appear on the homepage below the main heading.
+            Whatever you write here will be shown on the homepage. Press Enter
+            to create new paragraphs. Leave empty to show nothing.
           </p>
         </div>
 
@@ -1006,6 +1007,23 @@ function SettingsTab() {
             }
             data-ocid="settings.textarea"
           />
+        </div>
+
+        <div>
+          <Label>Terms &amp; Conditions</Label>
+          <Textarea
+            className="mt-1 rounded-xl"
+            rows={4}
+            placeholder="E.g. All orders are freshly prepared after confirmation..."
+            value={settings.termsConditions ?? ""}
+            onChange={(e) =>
+              setSettings({ ...settings, termsConditions: e.target.value })
+            }
+            data-ocid="settings.textarea"
+          />
+          <p className="text-xs text-muted-foreground mt-1">
+            Displayed in the website footer under Terms &amp; Conditions.
+          </p>
         </div>
 
         <div className="pt-2">
@@ -1367,7 +1385,7 @@ function CustomersTab() {
 }
 
 export default function Admin() {
-  const { isAdminLoggedIn, adminLogout } = useAuth();
+  const { isAdminLoggedIn, adminLogout, customer } = useAuth();
   const { data: products } = useProducts();
   const { data: orders } = useOrders();
   const { data: users } = useUsers();
@@ -1378,6 +1396,22 @@ export default function Admin() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [editOrder, setEditOrder] = useState<OrderType | null>(null);
 
+  // If a normal customer is logged in but tries to access /admin, show Access Denied
+  if (!isAdminLoggedIn && customer) {
+    return (
+      <main className="min-h-[80vh] flex items-center justify-center px-4">
+        <div className="text-center">
+          <div className="text-6xl mb-4">🚫</div>
+          <h1 className="font-display text-3xl font-bold text-destructive mb-2">
+            Access Denied
+          </h1>
+          <p className="text-muted-foreground">
+            You do not have permission to access this page.
+          </p>
+        </div>
+      </main>
+    );
+  }
   if (!isAdminLoggedIn) return <AdminLogin />;
 
   const LAST_SEEN_KEY = "bakery_admin_last_seen_orders";

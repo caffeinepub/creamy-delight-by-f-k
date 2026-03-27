@@ -18,23 +18,31 @@ export default function Footer() {
   const siteName = settings.websiteName || "Creamy Delight By F.K";
   const description =
     settings.websiteDescription ||
-    "Freshly baked with love, every single day. Premium cakes, pastries and drinks made just for you.";
+    "Creamy Delight By F.K is a modern premium bakery offering freshly baked cakes, delicious pastries, and refreshing beverages made with high-quality ingredients and utmost hygiene.";
   const email = settings.emailId || "hello@creamydelight.com";
   const phone = settings.contactNumber || "+91 98765 43210";
   const address = settings.businessAddress || "123 Bakery Lane, Sweet City";
+  const terms =
+    settings.termsConditions ||
+    "All orders are freshly prepared after confirmation. Please allow 1 to 2 hours for order preparation. Delivery or pickup time may vary depending on order quantity and availability.";
 
   return (
     <footer className="bg-card border-t border-border mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <div className="font-display text-xl font-bold text-primary">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Brand & Description */}
+          <div className="md:col-span-1">
+            <div className="font-display text-2xl font-bold text-primary mb-2">
               {siteName}
             </div>
-            <p className="text-sm text-muted-foreground mt-2">{description}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              {description}
+            </p>
           </div>
+
+          {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-sm mb-3 text-foreground">
+            <h4 className="font-semibold text-sm uppercase tracking-widest mb-4 text-foreground">
               Quick Links
             </h4>
             <div className="flex flex-col gap-2">
@@ -57,23 +65,24 @@ export default function Footer() {
                 Cart
               </Link>
               <Link
+                to="/my-orders"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                My Orders
+              </Link>
+              <Link
                 to="/login"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors"
               >
                 Login
               </Link>
-              <Link
-                to="/admin"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                data-ocid="nav.link"
-              >
-                Admin Login
-              </Link>
             </div>
           </div>
+
+          {/* Contact */}
           <div>
-            <h4 className="font-semibold text-sm mb-3 text-foreground">
-              Contact
+            <h4 className="font-semibold text-sm uppercase tracking-widest mb-4 text-foreground">
+              Contact Us
             </h4>
             <div className="flex flex-col gap-2 text-sm text-muted-foreground">
               <span>📧 {email}</span>
@@ -83,7 +92,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+        {/* Terms & Conditions */}
+        <div className="border-t border-border mt-8 pt-6">
+          <h5 className="text-xs font-semibold uppercase tracking-widest text-foreground mb-2">
+            Terms &amp; Conditions
+          </h5>
+          <p className="text-xs text-muted-foreground leading-relaxed max-w-3xl">
+            {terms}
+          </p>
+        </div>
+
+        <div className="border-t border-border mt-6 pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>
             © {year} {siteName}. All rights reserved.
           </span>

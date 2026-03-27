@@ -46,6 +46,7 @@ const SESSION_KEY = "bakery_session";
 const ADMIN_SESSION_KEY = "bakery_admin_session";
 
 const ADMIN_USERNAME = "admin";
+const ADMIN_MOBILE = "9898284698";
 
 function getUsers(): CustomerUser[] {
   try {
@@ -134,7 +135,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const adminLogin = (username: string, password: string): boolean => {
     const adminPassword = getAdminPassword();
-    if (username.trim() === ADMIN_USERNAME && password === adminPassword) {
+    if (
+      (username.trim() === ADMIN_USERNAME ||
+        username.trim() === ADMIN_MOBILE) &&
+      password === adminPassword
+    ) {
       setIsAdminLoggedIn(true);
       return true;
     }

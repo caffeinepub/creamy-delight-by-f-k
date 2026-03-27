@@ -47,6 +47,7 @@ export interface AdminSettings {
   upiQrCode: string; // base64 data URL or empty
   websiteDescription: string;
   narrationOptions: string[];
+  termsConditions: string;
 }
 
 export interface CustomerActivity {
@@ -78,8 +79,11 @@ const DEFAULT_SETTINGS: AdminSettings = {
   businessAddress: "",
   upiId: "",
   upiQrCode: "",
-  websiteDescription: "",
+  websiteDescription:
+    "Creamy Delight By F.K is a modern premium bakery offering freshly baked cakes, delicious pastries, and refreshing beverages made with high-quality ingredients and utmost hygiene. Our mission is to bring sweetness to every special moment of your life. Whether it's a birthday, anniversary, or any celebration, we ensure rich taste, beautiful presentation, and complete customer satisfaction.",
   narrationOptions: ["Sugar Free", "Low Sugar", "Regular"],
+  termsConditions:
+    "All orders are freshly prepared after confirmation. Please allow 1 to 2 hours for order preparation. Delivery or pickup time may vary depending on order quantity and availability.",
 };
 
 const DEFAULT_PRODUCTS: LocalProduct[] = [

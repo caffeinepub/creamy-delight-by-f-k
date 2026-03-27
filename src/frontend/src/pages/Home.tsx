@@ -36,15 +36,15 @@ export default function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-accent/20">
+      <section className="min-h-[80vh] flex items-center justify-center bg-accent/20">
         <div
-          className="absolute inset-0 opacity-10"
+          className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
             backgroundImage:
               "radial-gradient(circle at 20% 50%, oklch(0.91 0.04 15), transparent 50%), radial-gradient(circle at 80% 20%, oklch(0.48 0.082 55 / 0.5), transparent 50%)",
           }}
         />
-        <div className="relative text-center px-4 max-w-3xl mx-auto">
+        <div className="relative text-center px-4 max-w-3xl mx-auto py-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -57,20 +57,18 @@ export default function Home() {
               Creamy Delight
               <span className="block text-primary italic">By F.K</span>
             </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground mb-4 max-w-xl mx-auto">
-              Artisan cakes, golden pastries, and refreshing drinks — all
-              crafted with the finest ingredients and genuine love.
-            </p>
-            {settings.websiteDescription && (
-              <p className="text-base text-muted-foreground mb-6 max-w-xl mx-auto italic">
+            {settings.websiteDescription ? (
+              <div
+                className="text-base text-muted-foreground mb-4 max-w-xl mx-auto text-left"
+                style={{ whiteSpace: "pre-line" }}
+              >
                 {settings.websiteDescription}
-              </p>
-            )}
-            <div className="flex flex-wrap gap-4 justify-center">
+              </div>
+            ) : null}
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center mt-5 mb-6">
               <Button
                 asChild
-                size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl px-8 text-base"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-2xl px-6 text-sm h-[42px] max-w-[210px] w-full"
                 data-ocid="home.primary_button"
               >
                 <Link to="/shop">
@@ -80,30 +78,29 @@ export default function Home() {
               <Button
                 asChild
                 variant="outline"
-                size="lg"
-                className="rounded-2xl px-8 text-base border-primary text-primary hover:bg-primary/10"
+                className="rounded-2xl px-6 text-sm h-[42px] border-primary text-primary hover:bg-primary/10 max-w-[210px] w-full"
                 data-ocid="home.secondary_button"
               >
                 <Link to="/shop">View Menu</Link>
               </Button>
             </div>
-          </motion.div>
-        </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-10 text-center">
-          {[
-            { icon: Star, label: "Premium Quality" },
-            { icon: Clock, label: "Fresh Daily" },
-            { icon: Truck, label: "Fast Delivery" },
-          ].map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center gap-1 text-muted-foreground"
-            >
-              <Icon className="h-5 w-5 text-primary" />
-              <span className="text-xs font-medium">{label}</span>
+            <div className="flex gap-10 justify-center mt-8 pb-6">
+              {[
+                { icon: Star, label: "Premium Quality" },
+                { icon: Clock, label: "Fresh Daily" },
+                { icon: Truck, label: "Fast Delivery" },
+              ].map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center gap-1 text-muted-foreground"
+                >
+                  <Icon className="h-5 w-5 text-primary" />
+                  <span className="text-xs font-medium">{label}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </motion.div>
         </div>
       </section>
 
